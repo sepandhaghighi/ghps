@@ -162,9 +162,9 @@ def _load_config(directory: Union[str, Path], config_source: Optional[Union[str,
             if not isinstance(data, dict):
                 raise GHPSValidationError(INVALID_CONFIG_FORMAT_ERROR)
             return data
+    except GHPSValidationError:
+        raise
     except Exception as e:
-        if isinstance(e, GHPSValidationError):
-            raise e
         raise GHPSValidationError(INVALID_CONFIG_FILE_ERROR.format(error=e))
 
 
