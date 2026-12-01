@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `--info` CLI argument
 ### Changed
 - Default values moved to `params.py`
+- `_load_config` function modified
 - Server shutdown bug fixed
 - Test system modified
 ## [0.8] - 2026-11-08
