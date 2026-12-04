@@ -100,7 +100,6 @@ def test_send_error_uses_default_message(tmp_path):
 
     assert HTTPStatus(404).phrase in html
     assert "custom explanation" in html
-    
 
 
 def test_send_error_uses_default_explain(tmp_path):
