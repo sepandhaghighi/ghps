@@ -287,6 +287,17 @@ class _GHRequestHandler(http.server.SimpleHTTPRequestHandler):
 
         encoded = html.encode("utf-8")
         self._send_html_response(code, encoded)
+    
+    def _send_html_response(self, code: int, body: bytes) -> None:
+        """
+        Send an HTML response with the appropriate content headers.
+        
+        """
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def end_headers(self) -> None:
         """
