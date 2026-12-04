@@ -292,6 +292,8 @@ class _GHRequestHandler(http.server.SimpleHTTPRequestHandler):
         """
         Send an HTML response with the appropriate content headers.
         
+        :param code: The HTTP status code to send.
+        :param body: The response body to send as bytes.
         """
         self.send_response(code)
         self.send_header("Content-Type", "text/html; charset=utf-8")
