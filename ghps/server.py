@@ -268,12 +268,9 @@ class _GHRequestHandler(http.server.SimpleHTTPRequestHandler):
         if code == 404:
             not_found = Path(self.directory) / "404.html"
             if not_found.exists():
-                self.send_response(404)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(not_found.stat().st_size))
-                self.end_headers()
                 with open(not_found, "rb") as f:
-                    self.wfile.write(f.read())
+                    body = f.read()
+                self._send_html_response(404, body)
                 return
         if message is None:
             message = HTTPStatus(code).phrase
@@ -289,12 +286,20 @@ class _GHRequestHandler(http.server.SimpleHTTPRequestHandler):
         )
 
         encoded = html.encode("utf-8")
-
+        self._send_html_response(code, encoded)
+    
+    def _send_html_response(self, code: int, body: bytes) -> None:
+        """
+        Send an HTML response with the appropriate content headers.
+        
+        :param code: The HTTP status code to send.
+        :param body: The response body to send as bytes.
+        """
         self.send_response(code)
         self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(encoded)))
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(encoded)
+        self.wfile.write(body)
 
     def end_headers(self) -> None:
         """

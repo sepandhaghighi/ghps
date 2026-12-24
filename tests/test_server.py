@@ -95,6 +95,9 @@ def test_send_error_uses_default_message(tmp_path):
 
     html = handler.wfile.write.call_args[0][0].decode("utf-8")
 
+    handler.send_response.assert_called_once_with(404)
+    handler.send_header.assert_any_call("Content-Type", "text/html; charset=utf-8")
+
     assert HTTPStatus(404).phrase in html
     assert "custom explanation" in html
 
