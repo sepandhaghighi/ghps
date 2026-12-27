@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 ### Added
 - `--info` CLI argument
+- `_build_error_html` function
 ### Changed
 - Default values moved to `params.py`
 - `_load_config` function modified
