@@ -293,20 +293,7 @@ class _GHRequestHandler(http.server.SimpleHTTPRequestHandler):
                     body = f.read()
                 self._send_html_response(404, body)
                 return
-        if message is None:
-            message = HTTPStatus(code).phrase
-        if explain is None:
-            explain = HTTPStatus(code).description
-
-        html = DEFAULT_ERROR_PAGE.format(
-            code=code,
-            message=message,
-            explain=explain,
-            version=GHPS_VERSION,
-            repo=GHPS_REPO,
-        )
-
-        encoded = html.encode("utf-8")
+        encoded = _build_error_html(code, message, explain)
         self._send_html_response(code, encoded)
     
     def _send_html_response(self, code: int, body: bytes) -> None:
