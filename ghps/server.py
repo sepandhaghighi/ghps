@@ -192,6 +192,27 @@ def _handle_bind_error(port: int, e: OSError) -> None:
         ) from e
 
 
+def _build_error_html(code: int, message: Optional[str], explain: Optional[str]) -> bytes:
+    """
+    Build UTF-8 encoded HTML for a default HTTP error response.
+
+    :param code: HTTP status code.
+    :param message: Optional short error message.
+    :param explain: Optional detailed explanation.
+    """
+    resolved_message = HTTPStatus(code).phrase if message is None else message
+    resolved_explain = HTTPStatus(code).description if explain is None else explain
+
+    html = DEFAULT_ERROR_PAGE.format(
+        code=code,
+        message=resolved_message,
+        explain=resolved_explain,
+        version=GHPS_VERSION,
+        repo=GHPS_REPO,
+    )
+    return html.encode("utf-8")
+
+
 class _GHRequestHandler(http.server.SimpleHTTPRequestHandler):
     """Custom HTTP request handler for serving static files with optional base path stripping, strict routing, custom 404 page support, and cache control headers."""
 
